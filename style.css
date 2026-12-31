@@ -31,6 +31,12 @@ main section{padding:clamp(68px,8.5vw,128px) var(--edge)}
 .lit{filter:brightness(.42) saturate(.7);transition:filter 1.4s ease}
 .lit.on{filter:brightness(.92) saturate(.88)}
 
+.ways{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
+.watch{color:var(--text);line-height:1;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--dim)}
+.watch:hover{color:var(--lamp);border-color:var(--lamp)}
+.film{padding-top:clamp(20px,3vw,44px);padding-bottom:0}
+.film video{display:block;width:100%;max-width:min(1280px,142vh);height:auto;aspect-ratio:16/9;margin:0 auto;background:#000;scroll-margin:6vh}
+
 .try{display:grid;gap:14px;justify-items:start}
 .try canvas{width:min(1152px,100%);image-rendering:pixelated;touch-action:manipulation;user-select:none;margin-top:22px}
 .swing{display:flex;align-items:center;gap:26px;min-height:60px;flex-wrap:wrap;margin-top:10px}

@@ -11,6 +11,13 @@ function speak(on) {
   document.documentElement.lang = on ? 'en' : 'zh-Hant';
   for (const one of texts) one.node.textContent = on ? one.en : one.zh;
   for (const image of document.querySelectorAll('[data-en-src]')) image.src = on ? image.dataset.enSrc : image.dataset.zhSrc;
+  // 預告片也換語言;看到一半換,就從同一秒接著看(兩支剪得一樣)。
+  const film = $('film'), name = on ? 'trailer_en' : 'trailer_zh', at = film.currentTime, playing = !film.paused && !film.ended;
+  if (!film.src.includes(name)) {
+    film.poster = `img/${name}.jpg`; film.src = `video/${name}.mp4`;
+    film.setAttribute('aria-label', on ? 'Trailer, 47 seconds' : '預告片,47 秒');
+    if (playing) { film.currentTime = at; film.play().catch(() => {}); }
+  }
   $('lang').textContent = on ? '繁體中文' : 'English';
   if (!DOWNLOAD_URL) $('download').textContent = on ? 'Download page coming soon' : '下載頁準備中';
   $('said').textContent = '';
@@ -18,6 +25,9 @@ function speak(on) {
 $('lang').onclick = () => speak(!english);
 if (DOWNLOAD_URL) $('download').href = DOWNLOAD_URL; else $('download').setAttribute('aria-disabled', 'true');
 speak(!navigator.language.startsWith('zh'));
+
+// 按「看預告片」就捲過去直接播。
+$('watch').onclick = () => { $('film').play().catch(() => {}); };
 
 // --- 換風景 ---
 for (const button of document.querySelectorAll('[data-place]')) button.onclick = () => {
