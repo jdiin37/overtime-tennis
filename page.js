@@ -63,8 +63,8 @@ function draw() {
   pen.imageSmoothingEnabled = false;
   pen.fillStyle = '#0d0d24'; pen.fillRect(0, 0, 384, 150);
   if (art.park.width) for (let x = 0; x < 384; x += art.park.width) pen.drawImage(art.park, 0, 0, art.park.width, 104, x, GROUND - 104, art.park.width, 104);
-  ['#5a2c3a', '#6f3639', '#84403a', '#974b3a', '#a9563a'].forEach((color, i) => { pen.fillStyle = color; pen.fillRect(0, GROUND + i * 11, 384, 11 + (i === 4 ? 10 : 0)); });
-  pen.fillStyle = '#f4e6d8'; pen.fillRect(0, 138, 384, 1);
+  ['#14262f', '#172d35', '#1a343b', '#1d3b40', '#204145'].forEach((color, i) => { pen.fillStyle = color; pen.fillRect(0, GROUND + i * 11, 384, 11 + (i === 4 ? 10 : 0)); });
+  pen.fillStyle = '#8fa5a6'; pen.fillRect(0, 138, 384, 1);
   const ball = ballAt();
   mails.forEach((one, i) => {
     if (state === 'gone' && i < power && !one.gone && ball.x >= one.x) one.gone = performance.now();
@@ -111,3 +111,30 @@ $('hold').addEventListener('keyup', event => { if (event.key === ' ' || event.ke
 const seen = () => { const box = $('court').getBoundingClientRect(); return box.top < innerHeight * .8 && box.bottom > innerHeight * .2; };
 addEventListener('keydown', event => { if (event.key === ' ' && document.activeElement === document.body && seen()) { event.preventDefault(); if (!event.repeat) press(); } });
 addEventListener('keyup', event => { if (event.key === ' ' && document.activeElement === document.body) release(); });
+
+// --- 畫面捲到眼前才亮 ---
+const eye = new IntersectionObserver(list => { for (const one of list) one.target.classList.toggle('on', one.isIntersecting); }, { rootMargin: '-22% 0px -22% 0px' });
+for (const image of document.querySelectorAll('.lit')) eye.observe(image);
+
+// --- 開場的花瓣:很少、很慢;不想看動畫的人就不動 ---
+const sky = $('petals'), brush = sky.getContext('2d'), CELL = 4;
+const petals = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random(), v: .012 + Math.random() * .02, sway: Math.random() * 6 }));
+let top_seen = true, last = 0;
+new IntersectionObserver(list => { top_seen = list[0].isIntersecting; if (top_seen && !still) requestAnimationFrame(fall); }).observe(sky);
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fall(now) {
+  if (!top_seen) { last = 0; return; }
+  const step = last ? Math.min((now - last) / 1000, .1) : 0; last = now;
+  const w = Math.ceil(sky.clientWidth / CELL), h = Math.ceil(sky.clientHeight / CELL);
+  if (sky.width !== w || sky.height !== h) { sky.width = w; sky.height = h; }
+  brush.clearRect(0, 0, w, h);
+  for (const one of petals) {
+    one.y += one.v * step; one.x += (Math.sin(now / 1400 + one.sway) * .006 - .006) * step;
+    if (one.y > 1) { one.y = 0; one.x = Math.random(); }
+    if (one.x < 0) one.x = 1;
+    brush.fillStyle = one.sway > 3 ? '#a8658c' : '#74486f';
+    brush.fillRect(Math.floor(one.x * w), Math.floor(one.y * h), 1, 1);
+  }
+  if (!still) requestAnimationFrame(fall);
+}
+requestAnimationFrame(fall);
