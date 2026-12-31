@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overtime Tennis 加班打網球</title>
+<meta name="description" content="下班走錯出口,只打十分鐘網球。單人 2D 網球動作遊戲。">
+<meta property="og:title" content="Overtime Tennis 加班打網球">
+<meta property="og:description" content="下班走錯出口,只打十分鐘網球。">
+<meta property="og:image" content="img/cover.png">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="scene" role="img" aria-label="上班族在夜晚的紅土球場打出一顆帶火的球"></div>
+  <button class="lang" id="lang" type="button">English</button>
+  <div class="intro">
+    <h1><img src="img/logo.png" alt="Overtime Tennis" width="756" height="294"></h1>
+    <p class="lead" data-en="You took the wrong exit after work. A stranger had a spare racket. Ten minutes, you said.">下班走錯出口,一個大叔多帶了一支拍子。你說,只打十分鐘。</p>
+    <a class="go" id="play" href="#get" data-en="Playtest">試玩</a>
+  </div>
+</header>
+
+<main>
+<section class="try">
+  <h2 data-en="Hold. Watch the ball. Let go.">按住,看準,放開</h2>
+  <p data-en="Release just as the ball reaches your racket. Hold the button below, or the space bar.">球碰到拍子的那一刻放開。按住下面的按鈕試試看,空白鍵也可以。</p>
+  <canvas id="court" width="384" height="150" role="img" aria-label="試打一球的小遊戲"></canvas>
+  <div class="swing"><button class="go" id="hold" type="button" data-en="Hold">按住</button><output id="said" aria-live="polite"></output></div>
+</section>
+
+<section class="bosses">
+  <h2 data-en="Your opponent is in your head">對手在你的腦袋裡</h2>
+  <p data-en="Eight chapters, eight bosses. Each one is a feeling, and each one plays by its own rules.">八章故事,八個魔王。每一個都是一種心情,也有自己的規則。</p>
+  <div class="pair">
+    <figure><img data-zh-src="img/doubt_zh.png" data-en-src="img/doubt_en.png" src="img/doubt_zh.png" alt="" loading="lazy" width="1920" height="1080"><figcaption><b data-en="Self-Doubt">自我懷疑</b><span data-en="hits two balls at once. Which one do you believe?">一拍打出兩顆球,你相信哪一顆?</span></figcaption></figure>
+    <figure><img data-zh-src="img/burnout_zh.png" data-en-src="img/burnout_en.png" src="img/burnout_zh.png" alt="" loading="lazy" width="1920" height="1080"><figcaption><b data-en="Burnout">倦怠</b><span data-en="won't let you stand where you stood yesterday.">不准你站在昨天站過的地方。</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="overtime">
+  <div class="words">
+    <h2 data-en="Overtime Mode">加班模式</h2>
+    <p data-en="Beat one opponent and the next one walks on. Stack talents and visit the shop until a single swing sends out lasers, missiles and a train.">打倒一個,換下一個。一路拿天賦、逛商店,打到後來,一拍會飛出雷射、飛彈,還有一班火車。</p>
+    <p data-en="Change the scenery whenever you reach the shop:">到店裡還可以換地方打:</p>
+    <div class="places" role="group" aria-label="風景">
+      <button type="button" data-place="moon" aria-pressed="true" data-en="The Moon">月球</button>
+      <button type="button" data-place="sea" aria-pressed="false" data-en="Under the sea">海底</button>
+      <button type="button" data-place="market" aria-pressed="false" data-en="Night market">廟口夜市</button>
+    </div>
+  </div>
+  <img id="place" src="img/moon.png" alt="加班模式的比賽畫面" width="1600" height="900">
+</section>
+
+<section class="wall">
+  <img src="img/wall.png" alt="一整面未讀訊息的牆" loading="lazy" width="1600" height="900">
+  <div class="words">
+    <h2 data-en="Wall Mode">打牆模式</h2>
+    <p data-en="Unread messages, alarm clocks and meetings line up in a wall. Clear six stages against the clock, or run all six as one long day.">未讀訊息、鬧鐘和開不完的會,排成一整面牆。六關比誰快,也可以六關連著打,當成一整天。</p>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <h2 data-en="Playtest">試玩</h2>
+  <p id="ready" data-en="Free, for Windows 10 and 11 (64-bit). The page asks for a password. Ask me for it.">免費,Windows 10 和 11(64 位元)可以玩。下載頁要密碼,請直接跟我拿。</p>
+  <a class="go" id="download" data-en="Go to the download page">前往下載頁</a>
+  <dl>
+    <div><dt>WASD</dt><dd data-en="Run">跑</dd></div>
+    <div><dt data-en="Mouse">滑鼠</dt><dd data-en="Aim">瞄準</dd></div>
+    <div><dt data-en="Left button">左鍵</dt><dd data-en="Hold and release to swing">按住蓄力,放開揮拍</dd></div>
+    <div><dt data-en="Right button">右鍵</dt><dd data-en="Slice">切球</dd></div>
+    <div><dt data-en="Space">空白鍵</dt><dd data-en="Quick step">小碎步</dd></div>
+    <div><dt>R</dt><dd data-en="Hold to drink and heal">按住喝水回血</dd></div>
+  </dl>
+  <p class="small" data-en="Controllers work too. Story and Wall Mode are in English, Japanese, Simplified and Traditional Chinese. Overtime Mode is only in Traditional Chinese for now.">也可以用手把。故事和打牆模式有繁體中文、簡體中文、日文、英文;加班模式目前只有繁體中文。</p>
+</section>
+</main>
+
+<footer>
+  <p data-en="What's the hurry? The ball isn't going anywhere.">急什麼。球又不會跑。</p>
+  <p class="small" data-en="Made with help from generative AI (Claude) for code, graphics, music, sound and some of the text.">程式、畫面、音樂、音效和部分文字有用生成式 AI(Claude)協助製作。</p>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>
